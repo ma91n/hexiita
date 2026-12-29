@@ -60,6 +60,20 @@ func TestWriteHeaderIndexTag(t *testing.T) {
 	}
 }
 
+func TestWriteHeaderTitleTildes(t *testing.T) {
+	m := base()
+	m.Title = `"入門 ~副題~ (2017~2022年) ～ 〜"`
+	m.Lede = `"~/.bashrc と https://example.com/~user"`
+	got := header(t, m)
+
+	if !strings.Contains(got, "title: \"入門 ～副題～ (2017～2022年) ～ 〜\"\n") {
+		t.Errorf("title の半角チルダだけを全角に変換していない:\n%s", got)
+	}
+	if !strings.Contains(got, "lede: "+m.Lede+"\n") {
+		t.Errorf("lede のパスや URL が変更された:\n%s", got)
+	}
+}
+
 func TestWarnSeriesName(t *testing.T) {
 	tests := []struct {
 		name string
