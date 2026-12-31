@@ -73,7 +73,8 @@ type HexoMeta struct {
 
 func (m HexoMeta) WriteHeader(w io.Writer) error {
 	_, _ = fmt.Fprintln(w, "---")
-	_, _ = fmt.Fprintf(w, "title: %s\n", m.Title)
+	// タイトルを転載した際に副題が取り消し線にならないよう、出力時だけ全角にする。
+	_, _ = fmt.Fprintf(w, "title: %s\n", strings.ReplaceAll(m.Title, "~", "～"))
 	_, _ = fmt.Fprintf(w, "date: %s\n", m.Date)
 	_, _ = fmt.Fprintf(w, "postid: %s\n", m.PostID)
 	_, _ = fmt.Fprintf(w, "tags:\n")
